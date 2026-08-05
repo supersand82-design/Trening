@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORM — Roger, treningsdashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#14171a;
+  --bg-1:#1b1f23;
+  --bg-2:#21262b;
+  --line:#2c3239;
+  --text-0:#ecedee;
+  --text-1:#9aa3ac;
+  --text-2:#697280;
+  --live:#4fd3c4;
+  --z1:#6b7785;
+  --z2:#3e8fd0;
+  --z3:#3fae7a;
+  --z4a:#e0b23d;
+  --z4b:#db7a34;
+  --z5:#d94f4f;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0) 0 0/24px 24px,
+    var(--bg-0);
+  color:var(--text-0);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.55;
+  padding-bottom:4rem;
+}
+.mono{font-family:'JetBrains Mono', monospace;}
+a{color:inherit;}
+
+.wrap{max-width:1080px; margin:0 auto; padding:0 1.5rem;}
+
+header.top{
+  border-bottom:1px solid var(--line);
+  padding:1.1rem 0;
+  position:sticky; top:0; z-index:50;
+  background:rgba(20,23,26,0.88);
+  backdrop-filter:blur(8px);
+}
+header.top .wrap{display:flex; align-items:center; justify-content:space-between;}
+.brand{display:flex; align-items:center; gap:.6rem;}
+.brand .dot{width:8px; height:8px; border-radius:50%; background:var(--live); box-shadow:0 0 0 3px rgba(79,211,196,0.15); animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+.brand span.name{font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:.14em; color:var(--text-1); text-transform:uppercase;}
+.top-meta{font-size:12.5px; color:var(--text-2); font-family:'JetBrains Mono', monospace;}
+
+/* HERO */
+.hero{padding:3.2rem 0 2rem;}
+.hero .eyebrow{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--live); letter-spacing:.12em; text-transform:uppercase; margin-bottom:.9rem;}
+.hero h1{font-size:clamp(26px,4.2vw,38px); font-weight:600; letter-spacing:-.01em; max-width:720px;}
+.hero p.sub{color:var(--text-1); max-width:560px; margin-top:.7rem; font-size:15px;}
+
+.gauges{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  margin-top:2.2rem;
+}
+.gauge{background:var(--bg-1); padding:1.25rem 1.4rem;}
+.gauge .g-label{font-size:11.5px; color:var(--text-2); text-transform:uppercase; letter-spacing:.1em; font-family:'JetBrains Mono', monospace;}
+.gauge .g-value{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:clamp(24px,3vw,32px); margin-top:.35rem; font-variant-numeric:tabular-nums;}
+.gauge .g-unit{font-size:13px; color:var(--text-1); font-weight:400; margin-left:2px;}
+.gauge .g-note{font-size:12px; color:var(--text-2); margin-top:.3rem;}
+.g-neg{color:var(--z5);}
+.g-pos{color:var(--z3);}
+
+@media (max-width:760px){.gauges{grid-template-columns:repeat(2,1fr);}}
+
+/* ZONE LADDER */
+.zones-section{padding:2.4rem 0;}
+.section-label{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-2); letter-spacing:.12em; text-transform:uppercase; margin-bottom:1rem; display:flex; align-items:center; gap:.6rem;}
+.section-label::after{content:""; flex:1; height:1px; background:var(--line);}
+
+.ladder{display:flex; border-radius:10px; overflow:hidden; border:1px solid var(--line);}
+.zone-seg{flex:1; padding:.9rem .8rem; position:relative; border-right:1px solid rgba(0,0,0,0.25);}
+.zone-seg:last-child{border-right:none;}
+.zone-seg .zn{font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:600; opacity:.95;}
+.zone-seg .zw{font-family:'JetBrains Mono', monospace; font-size:13px; margin-top:.3rem; font-weight:600;}
+.z-z1{background:rgba(107,119,133,0.18); color:var(--z1);}
+.z-z2{background:rgba(62,143,208,0.18); color:var(--z2);}
+.z-z3{background:rgba(63,174,122,0.18); color:var(--z3);}
+.z-z4a{background:rgba(224,178,61,0.18); color:var(--z4a);}
+.z-z4b{background:rgba(219,122,52,0.20); color:var(--z4b);}
+.z-z5{background:rgba(217,79,79,0.20); color:var(--z5);}
+@media (max-width:700px){.ladder{flex-direction:column;} .zone-seg{border-right:none; border-bottom:1px solid rgba(0,0,0,0.25);}}
+
+/* CHART */
+.chart-card{background:var(--bg-1); border:1px solid var(--line); border-radius:10px; padding:1.4rem 1.4rem 1rem;}
+.chart-legend{display:flex; gap:1.2rem; font-size:12.5px; color:var(--text-1); margin-bottom:.6rem; flex-wrap:wrap;}
+.chart-legend span{display:flex; align-items:center; gap:.4rem;}
+.chart-legend i{width:10px; height:2px; display:inline-block;}
+.chart-wrap{position:relative; height:260px;}
+
+/* PLAN */
+.plan-section{padding:2.6rem 0 1rem;}
+.week-head{display:flex; align-items:baseline; justify-content:space-between; margin:2rem 0 1rem;}
+.week-head h2{font-size:17px; font-weight:600;}
+.week-head .wk-range{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-2);}
+
+.day-grid{display:grid; grid-template-columns:1fr; gap:.6rem;}
+.day{
+  display:grid; grid-template-columns:64px 1fr auto; gap:1rem; align-items:center;
+  background:var(--bg-1); border:1px solid var(--line); border-left:3px solid var(--line);
+  border-radius:8px; padding:.85rem 1.1rem;
+}
+.day.z-rec{border-left-color:var(--z1);}
+.day.z-end{border-left-color:var(--z2);}
+.day.z-tem{border-left-color:var(--z3);}
+.day.z-ss{border-left-color:var(--z4a);}
+.day.z-thr{border-left-color:var(--z4b);}
+.day.z-vo2{border-left-color:var(--z5);}
+
+.day .d-date{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-2); line-height:1.3;}
+.day .d-date b{display:block; font-size:14px; color:var(--text-0); font-weight:600;}
+.day .d-body .d-title{font-size:14.5px; font-weight:500;}
+.day .d-body .d-desc{font-size:13px; color:var(--text-1); margin-top:.15rem;}
+.day .d-tag{
+  font-family:'JetBrains Mono', monospace; font-size:11px; padding:.3rem .55rem; border-radius:5px;
+  white-space:nowrap; text-transform:uppercase; letter-spacing:.05em; font-weight:600;
+}
+.tag-done{background:rgba(63,174,122,0.16); color:var(--z3);}
+.tag-today{background:rgba(79,211,196,0.16); color:var(--live);}
+.tag-plan{background:var(--bg-2); color:var(--text-2); border:1px solid var(--line);}
+
+@media (max-width:600px){
+  .day{grid-template-columns:1fr; gap:.35rem;}
+  .day .d-tag{justify-self:flex-start;}
+}
+
+footer{padding:3rem 0 1rem; color:var(--text-2); font-size:12.5px; font-family:'JetBrains Mono', monospace; text-align:center;}
+footer a{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="name">Form · Roger</span>
+    </div>
+    <div class="top-meta">Trondheim · oppdatert 5. aug 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">8-ukers FTP-blokk · uke 5 av 8</div>
+    <h1>Terskel- og VO2max-fasen starter nå.</h1>
+    <p class="sub">Snapshot av treningsform basert på Strava-data, og treningsplan for de neste to ukene fram mot FTP-retest i uke 8.</p>
+
+    <div class="gauges">
+      <div class="gauge">
+        <div class="g-label">Form (TSB)</div>
+        <div class="g-value g-neg">−16.8</div>
+        <div class="g-note">Under normalt — belastning har vært høy uten hviledager</div>
+      </div>
+      <div class="gauge">
+        <div class="g-label">Fatigue (ATL, 7d)</div>
+        <div class="g-value">35.6</div>
+        <div class="g-note">Kortsiktig belastning, høy</div>
+      </div>
+      <div class="gauge">
+        <div class="g-label">Fitness (CTL, 42d)</div>
+        <div class="g-value">18.9</div>
+        <div class="g-note">Stigende trend siste 5 uker</div>
+      </div>
+      <div class="gauge">
+        <div class="g-label">FTP</div>
+        <div class="g-value">300<span class="g-unit">W</span></div>
+        <div class="g-note">3.45 W/kg · 87 kg</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zones-section">
+    <div class="section-label">Watt-soner ved 300 W FTP</div>
+    <div class="ladder">
+      <div class="zone-seg z-z1"><div class="zn">Restitusjon</div><div class="zw">&lt;165 W</div></div>
+      <div class="zone-seg z-z2"><div class="zn">Utholdenhet</div><div class="zw">168–225 W</div></div>
+      <div class="zone-seg z-z3"><div class="zn">Tempo</div><div class="zw">228–261 W</div></div>
+      <div class="zone-seg z-z4a"><div class="zn">Sweet spot</div><div class="zw">264–282 W</div></div>
+      <div class="zone-seg z-z4b"><div class="zn">Terskel</div><div class="zw">285–315 W</div></div>
+      <div class="zone-seg z-z5"><div class="zn">VO2max</div><div class="zw">345–366 W</div></div>
+    </div>
+  </section>
+
+  <section class="zones-section">
+    <div class="section-label">Form siste 5 uker</div>
+    <div class="chart-card">
+      <div class="chart-legend">
+        <span><i style="background:#9aa3ac"></i>Daglig belastning</span>
+        <span><i style="background:#3e8fd0"></i>Fitness (CTL)</span>
+        <span><i style="background:#db7a34"></i>Fatigue (ATL)</span>
+      </div>
+      <div class="chart-wrap"><canvas id="loadChart" role="img" aria-label="Diagram over daglig treningsbelastning, fitness og fatigue siste 5 uker"></canvas></div>
+    </div>
+  </section>
+
+  <section class="plan-section">
+    <div class="section-label">Treningsplan — neste 2 uker</div>
+
+    <div class="week-head">
+      <h2>Uke 5 — terskel &amp; VO2max innledning</h2>
+      <span class="wk-range">3.–9. aug</span>
+    </div>
+    <div class="day-grid" id="week5"></div>
+
+    <div class="week-head">
+      <h2>Uke 6 — terskel &amp; VO2max</h2>
+      <span class="wk-range">10.–16. aug</span>
+    </div>
+    <div class="day-grid" id="week6"></div>
+  </section>
+
+</div>
+
+<footer>
+  Generert fra Strava-treningsdata · CTL/ATL/TSB-modell (42d/7d eksponentiell) · <a href="https://github.com" target="_blank" rel="noopener">github.com</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="plan.js"></script>
+<script src="chart.js"></script>
+</body>
+</html>
